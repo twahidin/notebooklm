@@ -176,15 +176,34 @@ asyncio.run(main())
 
 ### Agent Skills (Claude Code)
 
+Integrate NotebookLM into Claude Code for natural language automation:
+
 ```bash
-# Install via CLI or ask Claude Code to do it
+# Install the skill (one-time setup)
 notebooklm skill install
 
-# Then use natural language:
+# Then use natural language in Claude Code:
 # "Create a podcast about quantum computing"
-# "Download the quiz as markdown"
-# "/notebooklm generate video"
+# "Summarize these URLs and generate a quiz"
+# "Download the video as MP4"
+# "/notebooklm generate audio"
 ```
+
+**Skill Commands:**
+```bash
+notebooklm skill install    # Install to ~/.claude/skills/notebooklm/
+notebooklm skill status     # Check installation and version
+notebooklm skill uninstall  # Remove the skill
+notebooklm skill show       # Display skill content
+```
+
+**What the skill enables:**
+- Natural language activation: "create a podcast about X", "summarize these documents"
+- Explicit commands: `/notebooklm list`, `/notebooklm generate video`
+- Autonomy rules: Read operations auto-run, destructive operations require confirmation
+- Subagent patterns: Background processing for long-running operations (audio/video generation)
+
+**For this repository:** A SessionStart hook in `.claude/hooks.yaml` auto-installs the skill when you open this repo in Claude Code.
 
 ## Documentation
 

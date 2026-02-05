@@ -1,0 +1,21 @@
+# Claude Code hooks for notebooklm-py
+# https://docs.anthropic.com/en/docs/claude-code/hooks
+
+hooks:
+  # SessionStart: Run when a Claude Code session starts in this repo
+  SessionStart:
+    - name: "Setup NotebookLM environment"
+      command: |
+        # Install dependencies if venv exists but notebooklm isn't installed
+        if [ -d ".venv" ] && ! command -v notebooklm &> /dev/null; then
+          source .venv/bin/activate 2>/dev/null || true
+        fi
+
+        # Install/update the Claude Code skill
+        if command -v notebooklm &> /dev/null; then
+          notebooklm skill install 2>/dev/null
+          echo "NotebookLM skill installed. Use '/notebooklm' or natural language commands."
+        else
+          echo "Note: Run 'pip install notebooklm-py' then 'notebooklm skill install' for agent features."
+        fi
+      timeout: 30000
